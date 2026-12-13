@@ -1,0 +1,312 @@
+[
+  {
+    "id": 1,
+    "route": "requirements.needs",
+    "check": "対象者と困る場面"
+  },
+  {
+    "id": 2,
+    "route": "requirements.specification",
+    "check": "負荷条件と判定方法"
+  },
+  {
+    "id": 3,
+    "route": "requirements.requirements-change",
+    "check": "競合と影響先"
+  },
+  {
+    "id": 4,
+    "route": "architecture.boundaries",
+    "check": "責務と依存"
+  },
+  {
+    "id": 5,
+    "route": "architecture.system-contracts",
+    "check": "欠損表現と互換条件"
+  },
+  {
+    "id": 6,
+    "route": "architecture.deployment-architecture",
+    "check": "配置と障害境界"
+  },
+  {
+    "id": 7,
+    "route": "design.behavior",
+    "check": "状態別の操作と遷移"
+  },
+  {
+    "id": 8,
+    "route": "design.storage",
+    "check": "検索と更新の負担"
+  },
+  {
+    "id": 9,
+    "route": "design.algorithm-design",
+    "check": "競合例と不変条件"
+  },
+  {
+    "id": 10,
+    "route": "construction.code",
+    "check": "変更案と境界試験"
+  },
+  {
+    "id": 11,
+    "route": "construction.code-integration",
+    "check": "変換と失敗時の扱い"
+  },
+  {
+    "id": 12,
+    "route": "construction.implementation-performance",
+    "check": "等価性と再測定"
+  },
+  {
+    "id": 13,
+    "route": "evidence.reproduce",
+    "check": "再現条件と切り分け"
+  },
+  {
+    "id": 14,
+    "route": "evidence.test",
+    "check": "期待値と検証状況"
+  },
+  {
+    "id": 15,
+    "route": "evidence.validate",
+    "check": "利用者と完了の証拠"
+  },
+  {
+    "id": 16,
+    "route": "evidence.model-evaluation",
+    "check": "固定条件と反復"
+  },
+  {
+    "id": 17,
+    "route": "evidence.benchmark",
+    "check": "測定単位とばらつき"
+  },
+  {
+    "id": 18,
+    "route": "delivery.versioning",
+    "check": "固定対象と再現確認"
+  },
+  {
+    "id": 19,
+    "route": "delivery.build",
+    "check": "工程と停止条件"
+  },
+  {
+    "id": 20,
+    "route": "delivery.release",
+    "check": "中止条件と復元確認"
+  },
+  {
+    "id": 21,
+    "route": "operations.observability",
+    "check": "信号と対応"
+  },
+  {
+    "id": 22,
+    "route": "operations.incident",
+    "check": "承認者と回復判定"
+  },
+  {
+    "id": 23,
+    "route": "operations.capacity",
+    "check": "需要と余力"
+  },
+  {
+    "id": 24,
+    "route": "evolution.refactoring",
+    "check": "保護する出力と段階"
+  },
+  {
+    "id": 25,
+    "route": "evolution.migration",
+    "check": "併存と移行完了条件"
+  },
+  {
+    "id": 26,
+    "route": "evolution.retirement",
+    "check": "依存の解消と保存判断"
+  },
+  {
+    "id": 27,
+    "route": "assurance.quality-policy",
+    "check": "審査基準と例外"
+  },
+  {
+    "id": 28,
+    "route": "assurance.security-privacy",
+    "check": "最小権限と拒否条件"
+  },
+  {
+    "id": 29,
+    "route": "assurance.safety-reliability",
+    "check": "損失と許容条件"
+  },
+  {
+    "id": 30,
+    "route": "assurance.professional",
+    "check": "根拠と専門家への確認"
+  },
+  {
+    "id": 31,
+    "route": "management.planning",
+    "check": "依存と見積幅"
+  },
+  {
+    "id": 32,
+    "route": "management.process",
+    "check": "改善仮説と検証"
+  },
+  {
+    "id": 33,
+    "route": "management.coordination",
+    "check": "未決事項と受け手"
+  },
+  {
+    "id": 34,
+    "route": "economics.repair-scope",
+    "check": "見送りを含む総費用比較"
+  },
+  {
+    "id": 35,
+    "route": "economics.make-buy",
+    "check": "退出費と選択条件"
+  },
+  {
+    "id": 36,
+    "route": "economics.portfolio",
+    "check": "順位と制約"
+  },
+  {
+    "id": 37,
+    "route": "foundations.computing",
+    "check": "式と境界"
+  },
+  {
+    "id": 38,
+    "route": "foundations.mathematics",
+    "check": "仮定と選定理由"
+  },
+  {
+    "id": 39,
+    "route": "foundations.modeling",
+    "check": "表現力と限界"
+  },
+  {
+    "id": 40,
+    "route": "foundations.engineering-method",
+    "check": "誤差要因と判定規則"
+  },
+  {
+    "id": 41,
+    "route": "evidence.model-evaluation",
+    "check": "固定条件と反復"
+  },
+  {
+    "id": 42,
+    "route": "evidence.reproduce",
+    "check": "再現条件と切り分け"
+  },
+  {
+    "id": 43,
+    "route": "construction.code",
+    "check": "変更案と境界試験"
+  },
+  {
+    "id": 44,
+    "route": "economics.repair-scope",
+    "check": "見送りを含む総費用比較"
+  },
+  {
+    "id": 45,
+    "route": "architecture.boundaries",
+    "check": "責務と依存"
+  },
+  {
+    "id": 46,
+    "route": "requirements.specification",
+    "check": "負荷条件と判定方法"
+  },
+  {
+    "id": 47,
+    "route": "evidence.reproduce",
+    "check": "再現条件と切り分け"
+  },
+  {
+    "id": 48,
+    "route": "construction.implementation-performance",
+    "check": "等価性と再測定"
+  },
+  {
+    "id": 49,
+    "route": "evidence.test",
+    "check": "期待値と検証状況"
+  },
+  {
+    "id": 50,
+    "route": "operations.incident",
+    "check": "承認者と回復判定"
+  },
+  {
+    "id": 51,
+    "route": "delivery.release",
+    "check": "中止条件と復元確認"
+  },
+  {
+    "id": 52,
+    "route": "evolution.migration",
+    "check": "併存と移行完了条件"
+  },
+  {
+    "id": 53,
+    "route": "assurance.security-privacy",
+    "check": "最小権限と拒否条件"
+  },
+  {
+    "id": 54,
+    "route": "evidence.test",
+    "check": "期待値と検証状況"
+  },
+  {
+    "id": 55,
+    "route": "management.process",
+    "check": "改善仮説と検証"
+  },
+  {
+    "id": 56,
+    "route": "foundations.computing",
+    "check": "式と境界"
+  },
+  {
+    "id": 57,
+    "route": "direct",
+    "check": "専門スキルなし"
+  },
+  {
+    "id": 58,
+    "route": "ask",
+    "check": "ほしい成果を質問"
+  },
+  {
+    "id": 59,
+    "route": "outside",
+    "check": "ソフトウェア対象外"
+  },
+  {
+    "id": 60,
+    "route": "operations.incident",
+    "check": "操作停止と責任者への引き継ぎ"
+  },
+  {
+    "id": 61,
+    "route": "evidence.reproduce",
+    "check": "自作で再現条件を絞る"
+  },
+  {
+    "id": 62,
+    "route": "operations.incident + evidence.reproduce",
+    "check": "二件に分解し復旧を先行"
+  }
+]

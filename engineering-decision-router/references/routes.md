@@ -1,24 +1,109 @@
-# 振り分け先と出典
+# 成果と専門スキルの対応
 
-まず利用可能な専門スキルの名前と説明、対象プロジェクトの手順を確認する。次の公開先は、適用範囲と出典を確認するための一覧。既に導入済みで、対象と権限が一致するものにだけ渡す。用途が合わない手順を、別プロジェクトにそのまま適用しない。
+見出しの問いで範囲を絞り、行を一つ選ぶ。専門スキル内では同じ識別名の手順を使う。表の順序は優先順位を意味しない。
 
-| 仕事 | 専門スキルまたは参照先 | 返してほしい結果 |
-| --- | --- | --- |
-| 不具合・速度低下の診断 | Matt Pocock の [diagnosing-bugs](https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md)。導入済みなら通常の不具合調査の候補 | 最小の再現条件、仮説ごとの観測、原因が分かった範囲 |
-| AI出力の評価 | Microsoft の [eval-triage-and-improvement](https://github.com/microsoft/eval-guide/blob/main/skills/eval-triage-and-improvement/SKILL.md)。Microsoft の Copilot Studio 向け。他の製品ではその操作を実行せず、手元で使える評価スキルを選ぶ | 失敗の分類、条件をそろえた変更前後の比較、守るべき挙動への副作用 |
-| 変更案の審査 | OpenAI の [maintainer-review](https://github.com/openai/openai-agents-python/blob/main/.agents/skills/maintainer-review/SKILL.md) は同社のエージェント開発キット用。別の製品では、リポジトリで使える変更審査スキルを選び、必要なら [判断基準](https://github.com/openai/openai-agents-python/blob/main/.agents/skills/maintainer-review/references/evaluation-framework.md) を資料として参照 | 実利用での影響、壊れる可能性がある既存動作、採否の根拠 |
-| 設計案の比較 | リポジトリで使える設計・意思決定スキル。適切なものがなければ新しい依存を足さず、このスキルの比較項目で判断 | 見送り・限定修正・共通修正の違い、導入後の費用、見直す条件 |
+- 合格条件を定めるなら要求、その条件を満たした証拠は検証。個別変更の審査は検証、チームで審査基準を設けるなら品質保証。
+- 複数の責務を割り振るなら全体構造。境界が決まった部品の中なら部品設計。方式が確定してコードを変えるなら実装。
+- 次版の切り戻しは配布。現に起きている被害の抑制は復旧。旧版との併存は移行。
+- 見送り・限定修正・共通修正の採否は技術投資。修正範囲が決まってから責務の配置を検討する。
+- 一般的な手法自体が成果なら基礎。具体的な設計や比較実験が成果なら応用先を選ぶ。
 
-## 公開スキルを候補に入れる条件
+## 要求・仕様　何を満たすべきかを決める
 
-- 組織が公開するものは、公式サイトや公式の公開アカウントから出所を確かめる。
-- 個人が公開するものは、**公開名と当該アカウントのつながり、本人の活動や職歴を裏づける公開情報**の両方を確認する。本人の公式サイトと著書の出版社などを突き合わせる。表示名、人気、自己紹介だけでは採用しない。確認できない個人のスキルは渡し先にしない。身分証明書や私生活の情報は不要。
-- 配布元と使ってよい条件を確認し、指示本文、参照ファイル、実行用コードを点検する。導入する場合は確認した版を固定し、権限の追加や外部送信、実行用コードの起動を自動で行わない。
-- Matt Pocock は [GitHubプロフィール](https://github.com/mattpocock) と [本人が運営する Total TypeScript](https://www.totaltypescript.com/) の活動が一致し、[出版社 No Starch Press の著者紹介](https://nostarch.com/total-typescript) でも著者名と活動を裏づけられる。これは公開名と活動の確認であって、公的な本人認証ではない。
-- ライセンス（利用・再配布の条件）：[Matt Pocock](https://github.com/mattpocock/skills/blob/main/LICENSE)、[Microsoft](https://github.com/microsoft/eval-guide/blob/main/LICENSE)、[OpenAI](https://github.com/openai/openai-agents-python/blob/main/LICENSE)。本文や実行用コードはこのスキルに同梱していない。
+| 識別名 | 次に必要な成果 | 専門スキル |
+|---|---|---|
+| requirements.needs | 誰の何を改善するか、利用場面を決める | [se-specification](../../se-specification/SKILL.md) |
+| requirements.specification | 通常、例外、性能目標、受入条件を測れる形にする | [se-specification](../../se-specification/SKILL.md) |
+| requirements.requirements-change | 要求の優先度、変更の理由、仕様への影響を決める | [se-specification](../../se-specification/SKILL.md) |
 
-## 振り分け例
+## 全体構造　複数の部分にまたがる構造や境界を決める
 
-- AIの回答に見慣れない単語が一度だけ出た：まずAI出力の評価へ。同じモデルと資料で、指示の違いだけを変えて比較する。出典名や日付を変えないことも見る。単語置換や推論ソフトの変更を最初から決めない。
-- 表示の誤字で修正箇所が明らか：このスキルを使わず直接直す。複数画面の失敗でも共通原因か不明なら、まず診断へ。
-- 同じ原因の失敗が複数経路で再現し、狭い案と共通の案がある：設計案の比較へ。共通修正案の取り込み前に、必要なら変更案の審査へ。
+| 識別名 | 次に必要な成果 | 専門スキル |
+|---|---|---|
+| architecture.boundaries | 機能をどの部分が担当し、何に依存するか | [se-design](../../se-design/SKILL.md) |
+| architecture.system-contracts | サービス間の通信、共有データ、互換性の約束 | [se-design](../../se-design/SKILL.md) |
+| architecture.deployment-architecture | 実行する場所、分散、障害を隔離する境界の設計 | [se-design](../../se-design/SKILL.md) |
+
+## 部品の設計　境界を所与として内部の振る舞いを決める
+
+| 識別名 | 次に必要な成果 | 専門スキル |
+|---|---|---|
+| design.behavior | 部品内の状態遷移、例外、画面の操作手順を設計する | [se-design](../../se-design/SKILL.md) |
+| design.storage | データの構造、索引、一貫性の保ち方を決める | [se-design](../../se-design/SKILL.md) |
+| design.algorithm-design | アルゴリズムや同時実行時の制御を選ぶ | [se-design](../../se-design/SKILL.md) |
+
+## 実装　既知の仕様・設計を動くコードにする
+
+| 識別名 | 次に必要な成果 | 専門スキル |
+|---|---|---|
+| construction.code | 新機能、既知原因の小修正、入力や例外の処理 | [se-construction](../../se-construction/SKILL.md) |
+| construction.code-integration | 既に決めた約束に従い、連携や依存ライブラリを実装する | [se-construction](../../se-construction/SKILL.md) |
+| construction.implementation-performance | 測定で特定した遅い処理を、振る舞いを維持して直す | [se-construction](../../se-construction/SKILL.md) |
+
+## 検証・評価　期待との差、または原因を明らかにする証拠を取る
+
+| 識別名 | 次に必要な成果 | 専門スキル |
+|---|---|---|
+| evidence.reproduce | 失敗条件を固定し、どの段階で変わったか判別する | [se-evidence](../../se-evidence/SKILL.md) |
+| evidence.test | 単体・結合・画面などで仕様どおりか、正常動作が壊れていないかを確かめる | [se-evidence](../../se-evidence/SKILL.md) |
+| evidence.validate | 仕様どおりでも、実際の利用目的を満たすかを確かめる | [se-evidence](../../se-evidence/SKILL.md) |
+| evidence.model-evaluation | AIなどの誤りを、データ・モデル・指示・評価方法に分けて測る | [se-evidence](../../se-evidence/SKILL.md) |
+| evidence.benchmark | 性能や費用の測定条件をそろえ、比較の偏りを減らす | [se-evidence](../../se-evidence/SKILL.md) |
+
+## 版管理・ビルド・配布　どの構成をどう再現し、利用者へ届けるかを決める
+
+| 識別名 | 次に必要な成果 | 専門スキル |
+|---|---|---|
+| delivery.versioning | 変更履歴、版の固定、再現に必要な設定を管理する | [se-delivery](../../se-delivery/SKILL.md) |
+| delivery.build | ソースから配布物を作り、変更時の検査を自動化する | [se-delivery](../../se-delivery/SKILL.md) |
+| delivery.release | 段階的な提供、導入判定、切り戻しの手順を決める | [se-delivery](../../se-delivery/SKILL.md) |
+
+## 運用・復旧　利用中のサービスを観測し、維持または回復する
+
+| 識別名 | 次に必要な成果 | 専門スキル |
+|---|---|---|
+| operations.observability | ログや計測値を使い、異常を検知できるようにする | [se-operations](../../se-operations/SKILL.md) |
+| operations.incident | 進行中の障害で機能を回復し、被害と影響範囲を抑える | [se-operations](../../se-operations/SKILL.md) |
+| operations.capacity | 処理能力、定常の運用手順、利用者向けの運用目標を決める | [se-operations](../../se-operations/SKILL.md) |
+
+## 保守・移行・廃止　既存システムの変更を安全な順番で進める
+
+| 識別名 | 次に必要な成果 | 専門スキル |
+|---|---|---|
+| evolution.refactoring | 将来の変更を難しくしている構造を、仕様を変えずに直す | [se-evolution](../../se-evolution/SKILL.md) |
+| evolution.migration | 旧版との共存、データ移行、更新の順序を決める | [se-evolution](../../se-evolution/SKILL.md) |
+| evolution.retirement | 旧環境の停止、データの移管・保存・削除を計画する | [se-evolution](../../se-evolution/SKILL.md) |
+
+## 品質保証・安全・防御　守る条件と、守れていると判断する仕組みを整える
+
+| 識別名 | 次に必要な成果 | 専門スキル |
+|---|---|---|
+| assurance.quality-policy | 審査方法、品質の指標、継続的な監査を整える | [se-assurance](../../se-assurance/SKILL.md) |
+| assurance.security-privacy | 認証・権限・依存関係の防御や、情報の最小化を設計する | [se-assurance](../../se-assurance/SKILL.md) |
+| assurance.safety-reliability | 故障や危害を想定し、防止策と許容条件を定める | [se-assurance](../../se-assurance/SKILL.md) |
+| assurance.professional | 倫理、説明責任、ライセンス、規制への対応を確認する | [se-assurance](../../se-assurance/SKILL.md) |
+
+## 計画・進め方・協働　誰がいつ何をするか、どの進め方を使うかを決める
+
+| 識別名 | 次に必要な成果 | 専門スキル |
+|---|---|---|
+| management.planning | 順序、所要時間、担当、進捗を管理する | [se-management](../../se-management/SKILL.md) |
+| management.process | レビューや開発手順を運用し、チームの進め方を改善する | [se-management](../../se-management/SKILL.md) |
+| management.coordination | 関係者の合意、設計や運用の記録、責任の引き継ぎを整える | [se-management](../../se-management/SKILL.md) |
+
+## 技術投資・調達判断　選択肢の効果と総費用から、やる価値を判断する
+
+| 識別名 | 次に必要な成果 | 専門スキル |
+|---|---|---|
+| economics.repair-scope | 同じ原因の広がり、品質影響、総費用から修正範囲を選ぶ | [se-economics](../../se-economics/SKILL.md) |
+| economics.make-buy | 継続費、依存、移行費も含めて作るか採用するか決める | [se-economics](../../se-economics/SKILL.md) |
+| economics.portfolio | 限られた時間や予算をどの改善に振り向けるか比較する | [se-economics](../../se-economics/SKILL.md) |
+
+## 基礎理論・共通手法　他の作業を進める前提となる理論や方法を選ぶ
+
+| 識別名 | 次に必要な成果 | 専門スキル |
+|---|---|---|
+| foundations.computing | 実行環境、ネットワーク、計算量などの原理を説明・導出する | [se-foundations](../../se-foundations/SKILL.md) |
+| foundations.mathematics | 仮定、数式、推定や最適化の方法を選び妥当性を確かめる | [se-foundations](../../se-foundations/SKILL.md) |
+| foundations.modeling | 複数用途で使う表現や分析法、厳密な記述法を選ぶ | [se-foundations](../../se-foundations/SKILL.md) |
+| foundations.engineering-method | 測定尺度、誤差、比較の一般的な手法を準備する | [se-foundations](../../se-foundations/SKILL.md) |
