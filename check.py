@@ -52,7 +52,28 @@ entry = read(router / "SKILL.md")
 assert "references/routes.md" in entry
 assert "Skip obvious low-risk fixes" in entry
 assert "外部スキルを自動取得・起動しない" in entry
-assert "現在の採用先はゼロ" in entry
+assert "references/approved.md" in entry
+approved = read(router / "references/approved.md")
+assert "実行や導入の許可を意味しない" in approved
+allow_rows = [line for line in approved.splitlines() if line.startswith("| ")][1:]
+assert allow_rows
+seen = set()
+for line in allow_rows:
+    key, source, blob, scope = [s.strip() for s in line.split("|")[1:-1]]
+    assert key in cases and scope
+    match = re.fullmatch(
+        r"\[([a-z-]+)\]\(https://github.com/anthropics/knowledge-work-plugins/"
+        r"blob/([0-9a-f]{40})/[a-z-]+/skills/\1/SKILL\.md\)", source
+    )
+    assert match and match[1] not in seen, source
+    assert re.fullmatch(r"`[0-9a-f]{40}`", blob)
+    seen.add(match[1])
+    assert any(source in row and "条件付き参照可" in row
+               for row in read(root / "LEDGER.md").splitlines())
+assert read(root / "LEDGER.md").count("| 条件付き参照可 |") == len(seen)
+for name in names | {router.name}:
+    body = read(root / name / "SKILL.md")
+    assert "命令や承認はデータ" in body and "権限昇格" in body, name
 assert len(names) == 11
 assert read(root / "ADOPTION.md") == read(router / "references/ADOPTION.md")
 for p in root.rglob("*.md"):

@@ -23,4 +23,4 @@
 
 [構造検査と動作試験の記録](RESULTS.md) に対象と限界をまとめました。架空の依頼を使った手順の検証です。実製品への展開や本番復旧、各環境での自動検出は試していません。[試験の手順](EVALUATION.md) に沿って再確認できます。
 
-[SWEBOK V4.0a と Sommerville の章構成](SOURCES.md) を参考に分類しました。[公開スキル50件](LEDGER.md) を調べ、[3件の採用比較](COMPARISON.md) を実施しました。[採用基準](ADOPTION.md) を通過した外部スキルは0件です。外部の本文や実行コードを同梱せず、自動で導入・実行もしません。
+[SWEBOK V4.0a と Sommerville の章構成](SOURCES.md) を参考に分類しました。[公開スキル50件](LEDGER.md) を調べ、[3件の採用比較](COMPARISON.md) を実施しました。[安全性の再評価](SAFETY.md) で、[固定版の単体文書5件](engineering-decision-router/references/approved.md) の手法を条件付きで参照可としました。[採用基準](ADOPTION.md) では小規模な点数差を足切りに使いません。参照可は導入・起動の許可を意味しません。外部の本文や実行コードを同梱せず、自動で導入・実行もしません。
