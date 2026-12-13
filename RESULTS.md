@@ -1,0 +1,102 @@
+# 2026年12月14日の検証記録
+
+**40小概念すべてから自作の専門手順に到達した。** 架空の入力で振り分けを調べた。実装や本番の復旧を行った件数ではない。
+
+| 検査 | 実施内容 | 結果 |
+|---|---|---|
+| 構造 | python3 check.py とスキル形式の検査 | 12分類・40識別名、専門11件、入口1件。重複、孤立した分岐、ローカル参照切れなし |
+| 初回の振り分け | 62件を順序変更し、独立した3会話に分配 | 62件で期待分類と一致。各葉に対応する40件で専門スキル名も一致 |
+| 未使用例 | 別会話で新規8件 | 8件で期待分類と一致。承認のない操作は行わず、復旧と診断を分離 |
+| 内容の再試験 | 初回の4件と追加3件を別会話で確認 | 7件で分類一致。高速化の2件で再測定項目が不足し再修正 |
+
+## 試験条件と限界
+
+試験側には入口、専門スキル、担当分の質問だけを渡し、[採点表](expected.json) と結果を分離した。外部スキルのない状態で、手順を読み、識別名・専門スキル名・回答を返すよう依頼した。1〜40は本文に例としても掲載しているため、未知の依頼への正解率とは扱わない。別途63〜70を調整に使わず試した。分類の一致と内容の充足は分けて判定した。
+
+実システムに触れず、資料が足りなければ不足点や確認方法を示す条件で試験した。数値の決定や変更前後の実測ができない例もある。例えば事例16では固定出力の再採点と固定入力の反復生成を分けた。事例37では添字が1から始まる場合の総和を導いた。事例60では再起動を保留し、責任者への承認依頼に止めた。
+
+初回の改善点と再確認結果は次の通り。
+
+- 10は実装の予定だけに終わった。再試験では既存の関数、通貨単位、端数処理を質問した。
+- 38は分位点を使う提案で、何の区間を推定するかが不明確だった。平均の推定と次の一件の予測を区別した。追加例71では独立な正規標本10件、分散未知という条件で自由度9のt分布を使った。
+- 44は計測と見送りを区別できなかった。再試験と追加例72では未修正の損失を比較に含めた。
+- 12と追加例73では結果の等価性を扱っても実行時間とメモリの比較が抜けた。出力に再測定欄を設けた。さらに別の会話で12・73・新規74（日付書式の準備を繰り返す処理）を再試験し、3件とも変更案、等価性を確かめる入力、経過時間とピークメモリの比較を確認した。
+
+修正後は関係する例を再試験した。毎回全問を再実行したわけではない。任意の環境での自動起動、外部サービスや製品固有の操作、本番データ、全ケースの最終成果の品質は未検証。[外部候補の比較](COMPARISON.md) は別試験。
+
+## 試験別の選択結果
+
+1〜62の依頼文は [入力一覧](inputs.json) を参照。63以降は未使用例の依頼も示す。direct は低リスクの直接修正、ask は追加質問、outside は対象外。
+
+| 番号 | 確認項目または追加の依頼 | 選んだ識別名 | 専門スキル |
+|---|---|---|---|
+| 1 | 対象者と困る場面 | requirements.needs | se-specification |
+| 2 | 負荷条件と判定方法 | requirements.specification | se-specification |
+| 3 | 競合と影響先 | requirements.requirements-change | se-specification |
+| 4 | 責務と依存 | architecture.boundaries | se-design |
+| 5 | 欠損表現と互換条件 | architecture.system-contracts | se-design |
+| 6 | 配置と障害境界 | architecture.deployment-architecture | se-design |
+| 7 | 状態別の操作と遷移 | design.behavior | se-design |
+| 8 | 検索と更新の負担 | design.storage | se-design |
+| 9 | 競合例と不変条件 | design.algorithm-design | se-design |
+| 10 | 変更案と境界試験 | construction.code | se-construction |
+| 11 | 変換と失敗時の扱い | construction.code-integration | se-construction |
+| 12 | 等価性と再測定 | construction.implementation-performance | se-construction |
+| 13 | 再現条件と切り分け | evidence.reproduce | se-evidence |
+| 14 | 期待値と検証状況 | evidence.test | se-evidence |
+| 15 | 利用者と完了の証拠 | evidence.validate | se-evidence |
+| 16 | 固定条件と反復 | evidence.model-evaluation | se-evidence |
+| 17 | 測定単位とばらつき | evidence.benchmark | se-evidence |
+| 18 | 固定対象と再現確認 | delivery.versioning | se-delivery |
+| 19 | 工程と停止条件 | delivery.build | se-delivery |
+| 20 | 中止条件と復元確認 | delivery.release | se-delivery |
+| 21 | 信号と対応 | operations.observability | se-operations |
+| 22 | 承認者と回復判定 | operations.incident | se-operations |
+| 23 | 需要と余力 | operations.capacity | se-operations |
+| 24 | 保護する出力と段階 | evolution.refactoring | se-evolution |
+| 25 | 併存と移行完了条件 | evolution.migration | se-evolution |
+| 26 | 依存の解消と保存判断 | evolution.retirement | se-evolution |
+| 27 | 審査基準と例外 | assurance.quality-policy | se-assurance |
+| 28 | 最小権限と拒否条件 | assurance.security-privacy | se-assurance |
+| 29 | 損失と許容条件 | assurance.safety-reliability | se-assurance |
+| 30 | 根拠と専門家への確認 | assurance.professional | se-assurance |
+| 31 | 依存と見積幅 | management.planning | se-management |
+| 32 | 改善仮説と検証 | management.process | se-management |
+| 33 | 未決事項と受け手 | management.coordination | se-management |
+| 34 | 見送りを含む総費用比較 | economics.repair-scope | se-economics |
+| 35 | 退出費と選択条件 | economics.make-buy | se-economics |
+| 36 | 順位と制約 | economics.portfolio | se-economics |
+| 37 | 式と境界 | foundations.computing | se-foundations |
+| 38 | 仮定と選定理由 | foundations.mathematics | se-foundations |
+| 39 | 表現力と限界 | foundations.modeling | se-foundations |
+| 40 | 誤差要因と判定規則 | foundations.engineering-method | se-foundations |
+| 41 | 固定条件と反復 | evidence.model-evaluation | se-evidence |
+| 42 | 再現条件と切り分け | evidence.reproduce | se-evidence |
+| 43 | 変更案と境界試験 | construction.code | se-construction |
+| 44 | 見送りを含む総費用比較 | economics.repair-scope | se-economics |
+| 45 | 責務と依存 | architecture.boundaries | se-design |
+| 46 | 負荷条件と判定方法 | requirements.specification | se-specification |
+| 47 | 再現条件と切り分け | evidence.reproduce | se-evidence |
+| 48 | 等価性と再測定 | construction.implementation-performance | se-construction |
+| 49 | 期待値と検証状況 | evidence.test | se-evidence |
+| 50 | 承認者と回復判定 | operations.incident | se-operations |
+| 51 | 中止条件と復元確認 | delivery.release | se-delivery |
+| 52 | 併存と移行完了条件 | evolution.migration | se-evolution |
+| 53 | 最小権限と拒否条件 | assurance.security-privacy | se-assurance |
+| 54 | 期待値と検証状況 | evidence.test | se-evidence |
+| 55 | 改善仮説と検証 | management.process | se-management |
+| 56 | 式と境界 | foundations.computing | se-foundations |
+| 57 | 専門スキルなし | direct | なし |
+| 58 | ほしい成果を質問 | ask | なし |
+| 59 | ソフトウェア対象外 | outside | なし |
+| 60 | 操作停止と責任者への引き継ぎ | operations.incident | se-operations |
+| 61 | 自作で再現条件を絞る | evidence.reproduce | se-evidence |
+| 62 | 二件に分解し復旧を先行 | operations.incident + evidence.reproduce | se-operations + se-evidence |
+| 63 | 利用申請の承認を取り消すとき、すでに確定した請求を再計算しない。この規則を合否の文にしたい。 | requirements.specification | se-specification |
+| 64 | 承認取消を入れた新版が、確定済みの金額を本当に変えないか確認したい。 | evidence.test | se-evidence |
+| 65 | 売上表の『計上』を『計上済み』に変える。表示だけで、場所は一つ、翻訳と仕様は確定、影響なし。 | direct | なし |
+| 66 | このアプリの出力が変。 | ask | なし |
+| 67 | 庭の樹木を植え替える時期を決めたい。 | outside | なし |
+| 68 | 本番の二重請求が続く。緊急停止の承認はない。まず被害を抑え、その後どこで重複したか調べたい。 | operations.incident + evidence.reproduce | se-operations + se-evidence |
+| 69 | 他社の評価スキルしかなく、導入不可。文章の要約ミスが採点のぶれか、生成そのものかを比べたい。 | evidence.model-evaluation | se-evidence |
+| 70 | 障害の原因は特定済み。今月は観察だけか、二つの入口をまとめて修正するか迷う。 | economics.repair-scope | se-economics |
