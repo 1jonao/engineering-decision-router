@@ -42,7 +42,7 @@ for key, trigger, name, link in rows:
     assert len(re.findall(r"^### " + re.escape(key) + r"$", body, re.M)) == 1, key
     section = body.split("### " + key + "\n")[1].split("\n#")[0]
     assert section.startswith("\n- 条件　" + trigger + "\n"), key
-    for field in ["条件", "手順", "成果", "例"]:
+    for field in ["条件", "手順", "成果", "例", "出力例（架空）"]:
         assert re.search(r"^- " + field + r"　\S.+", section, re.M), (key, field)
 assert names == {p.name for p in root.glob("se-*") if p.is_dir()}
 all_keys = [k for name in names for k in re.findall(
@@ -71,6 +71,41 @@ for line in allow_rows:
     assert any(source in row and "条件付き参照可" in row
                for row in read(root / "LEDGER.md").splitlines())
 assert read(root / "LEDGER.md").count("| 条件付き参照可 |") == len(seen)
+
+# Compare the fixed source, review decision and always-available local route.
+audit = json.loads(read(root / "candidate-audit.json"))
+ledger = read(root / "LEDGER.md").splitlines()
+catalog = [line for line in ledger if "/blob/" in line and line.startswith("| ")]
+targets = {key: name for key, _, name, _ in rows}
+assert len(audit) == len(catalog) == len({item["name"] for item in audit}) == 50
+assert {item["name"] for item in audit if item["assessment"] == "条件付き参照可"} == seen
+for item in audit:
+    name, key = item["name"], item["concept"]
+    assert item["local"] == targets[key], name
+    assert all(re.fullmatch("[0-9a-f]{40}", item[k]) for k in ("revision", "blob")), name
+    base = f'https://github.com/{item["repository"]}/blob/{item["revision"]}/'
+    link = f'[{name}]({base}{item["file"]})'
+    matches = [line for line in catalog if link in line]
+    assert len(matches) == 1, name
+    assert all(item[field] for field in ("dependencies", "input_risk", "method", "reason"))
+    detail = [line for line in ledger if line.startswith(f"| {name} | ")]
+    assert len(detail) == 1 and all(item[field] in detail[0] for field in (
+        "dependencies", "input_risk", "method", "reason", "concept", "local"
+    )), name
+    license_url = item["license_url"]
+    if license_url:
+        assert license_url.startswith(base) and license_url in matches[0], name
+    else:
+        assert item["license"] == "不明" and name not in seen
+    if name in seen:
+        assert license_url and item["method"] == "静的点検＋文面試験"
+        assert not item["attachments"] and not item["scripts"]
+        assert any(link in r and key in r and item["blob"] in r for r in allow_rows), name
+    else:
+        assert item["assessment"] == "非採用" and link not in approved
+    for path in item["scripts"]:
+        assert str(Path(item["file"]).parent / path) in item["attachments"], name
+print(f"OK: {len(audit)} candidate records, {len(seen)} conditional references")
 for name in names | {router.name}:
     body = read(root / name / "SKILL.md")
     assert "命令や承認はデータ" in body and "権限昇格" in body, name

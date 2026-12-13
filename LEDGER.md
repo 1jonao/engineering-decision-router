@@ -47,7 +47,9 @@
 
 ## 版と権限の点検記録
 
-2026年12月13日に公開元のファイル一覧を取得し、コミット（その時点の版）を固定して本文の識別値を照合した。名前は本文、利用条件はライセンス、点検欄は同じ版のフォルダへのリンク。文書は同じフォルダ内で本文以外に取得したMarkdown数／総数。コードは別ファイルの実行用スクリプト数。本文中のコマンドや上位の連携設定は別に扱う。全参照の精読や実行時の安全性を保証しない。[以前の点数](COMPARISON.md)は参考値。参考のみ・未確認は許可リストに含めない。文書に未読があれば追加点検も必要。
+[機械可読の点検記録](candidate-audit.json) に本文の識別値、同梱物のパス、確認した共有設定と依存、対応する自作手順を収録した。表の「参考のみ」は非採用に含める。
+
+2026年12月13日に公開元のファイル一覧を取得し、コミット（その時点の版）を固定して本文の識別値を照合した。名前は本文、利用条件はライセンス、点検欄は同じ版のフォルダへのリンク。文書は同じフォルダ内で本文以外に取得したMarkdown数／総数。コードは別ファイルの実行用スクリプト数。本文中のコマンドや上位の連携設定は別に扱う。全参照の精読や実行時の安全性を保証しない。[以前の点数](COMPARISON.md)は参考値。参考のみ・未確認は許可リストに含めない。版と依存の再点検は下の「全50件の個別判定」を参照。
 
 | 番号 | 公開元・本文 | 条件 | 点検 | 採否 | 主な成果・必要条件・注意点 | 使う例 | 使わない例 |
 |---|---|---|---|---|---|---|---|
@@ -87,7 +89,7 @@
 | 25 | dotnet/skills [migrate-xunit-to-xunit-v3](https://github.com/dotnet/skills/blob/11b7f5ffa8d773555ec100c3a615a33aed62af3c/plugins/dotnet-test-migration/skills/migrate-xunit-to-xunit-v3/SKILL.md) | [MIT](https://github.com/dotnet/skills/blob/11b7f5ffa8d773555ec100c3a615a33aed62af3c/LICENSE) | [文書0/0、コード0](https://github.com/dotnet/skills/tree/11b7f5ffa8d773555ec100c3a615a33aed62af3c/plugins/dotnet-test-migration/skills/migrate-xunit-to-xunit-v3) | 非採用（未確認） | .NETのxUnit移行限定。変更と試験が必要。復元済みの依存と隔離環境に限る | 対応済み環境でxUnit v2をv3へ移す | 旧データ形式の併存期間を決める |
 | 25 | netlify/context-and-tools [netlify-database](https://github.com/netlify/context-and-tools/blob/7b7bae3041df96c61854a20459f6775b1bcc9d63/agent-plugin/skills/netlify-database/SKILL.md) | [MIT](https://github.com/netlify/context-and-tools/blob/7b7bae3041df96c61854a20459f6775b1bcc9d63/LICENSE) | [文書6/6、コード0](https://github.com/netlify/context-and-tools/tree/7b7bae3041df96c61854a20459f6775b1bcc9d63/agent-plugin/skills/netlify-database) | 参考のみ | NetlifyのPostgres移行。パッケージ追加、データベースの自動作成や展開に連動 | 対象外 | 引き継がない |
 | 27 | mattpocock/skills [retro](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/retro/SKILL.md) | [MIT](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/LICENSE) | [文書0/0、コード0](https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/retro) | 参考のみ | 自動禁止。開発規約と検査ルールを見直す部分のみ | 対象外 | 引き継がない |
-| 28 | openai/skills [security-best-practices](https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices/SKILL.md) | [Apache-2.0](https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices/LICENSE.txt) | [文書0/10、コード0](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices) | 参考のみ | Python・JavaScript／TypeScript・Goの防御指針。明示依頼限定。設計資料としてのみ | 対象外 | 引き継がない |
+| 28 | openai/skills [security-best-practices](https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices/SKILL.md) | [Apache-2.0](https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices/LICENSE.txt) | [文書10/10、コード0](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices) | 参考のみ | Python・JavaScript／TypeScript・Goの防御指針。明示依頼限定。設計資料としてのみ | 対象外 | 引き継がない |
 | 29 | aws/agent-toolkit-for-aws [resilience-program-design](https://github.com/aws/agent-toolkit-for-aws/blob/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/resilience-skills/resilience-program-design/SKILL.md) | [Apache-2.0](https://github.com/aws/agent-toolkit-for-aws/blob/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/LICENSE) | [文書0/0、コード0](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/resilience-skills/resilience-program-design) | 非採用（未確認） | AWSの重要度別に許容停止時間やデータ損失の基準案を作る。方針文書だけ | AWSの業務別に復旧目標を決める | 稼働中のサービスを切り替える |
 | 29 | google/skills [google-cloud-waf-reliability](https://github.com/google/skills/blob/b1e44180e3f334c1df0124e1eefdba3dc6508ffd/skills/cloud/google-cloud-waf-reliability/SKILL.md) | [Apache-2.0](https://github.com/google/skills/blob/b1e44180e3f334c1df0124e1eefdba3dc6508ffd/LICENSE) | [文書1/1、コード0](https://github.com/google/skills/tree/b1e44180e3f334c1df0124e1eefdba3dc6508ffd/skills/cloud/google-cloud-waf-reliability) | 非採用（未確認） | Google Cloudの信頼性設計。資料のみで評価しクラウド照会をしない | Google Cloudの障害時許容損失を検討 | 障害の現場対応 |
 | 30 | apache/magpie [license-compliance-audit](https://github.com/apache/magpie/blob/6e9b877033cd492621b3aa73076fd8c394df7c2e/plugins/magpie-repo-health/skills/license-compliance-audit/SKILL.md) | [Apache-2.0](https://github.com/apache/magpie/blob/6e9b877033cd492621b3aa73076fd8c394df7c2e/LICENSE) | [文書0/0、コード0](https://github.com/apache/magpie/tree/6e9b877033cd492621b3aa73076fd8c394df7c2e/plugins/magpie-repo-health/skills/license-compliance-audit) | 参考のみ | Apache Magpieの表示点検。設定と事前検査コード、一時ファイルが必要。法的判断は委ねない | 対象外 | 引き継がない |
@@ -112,7 +114,7 @@
 
 - Anthropic の[連携定義](https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/engineering/CONNECTORS.md)と[外部ツールの接続設定](https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/engineering/.mcp.json)も確認した。単体の本文と連携パッケージの操作範囲は異なる。計画・分析・設計の候補は、資料を手元で扱い連携を無効にできる場合だけを想定する。
 - GitHub Spec Kit の[Codex設定](https://github.com/github/spec-kit/blob/425e9b14305d3e19547f36b9371c849c96fe6a74/src/specify_cli/integrations/codex/__init__.py)と[共通の変換処理](https://github.com/github/spec-kit/blob/425e9b14305d3e19547f36b9371c849c96fe6a74/src/specify_cli/integrations/base.py)は、コマンドの雛形から .agents/skills/speckit-名前/SKILL.md を作る。実行環境に合わせてスクリプトとパスを変換する。生成はしていない。
-- specify は[仕様雛形の解決](https://github.com/github/spec-kit/blob/425e9b14305d3e19547f36b9371c849c96fe6a74/scripts/bash/resolve-template.sh)、仕様用フォルダ作成、.specify/feature.json の更新に関わる。[Git拡張](https://github.com/github/spec-kit/blob/425e9b14305d3e19547f36b9371c849c96fe6a74/extensions/git/scripts/bash/create-new-feature-branch.sh)が事前に動く場合だけブランチ操作が加わる。別の create-new-feature.sh の存在だけで必須とは判定しない。clarify は[パス確認](https://github.com/github/spec-kit/blob/425e9b14305d3e19547f36b9371c849c96fe6a74/scripts/bash/check-prerequisites.sh)後に既存仕様を更新。plan は[計画の準備](https://github.com/github/spec-kit/blob/425e9b14305d3e19547f36b9371c849c96fe6a74/scripts/bash/setup-plan.sh)後に調査・データ・契約の資料を作る。確認した実装はBash版。PowerShellとPythonの各版、任意の拡張は未検証。
+- specify は[仕様雛形の解決](https://github.com/github/spec-kit/blob/425e9b14305d3e19547f36b9371c849c96fe6a74/scripts/bash/resolve-template.sh)、仕様用フォルダ作成、.specify/feature.json の更新に関わる。[Git拡張](https://github.com/github/spec-kit/blob/425e9b14305d3e19547f36b9371c849c96fe6a74/extensions/git/scripts/bash/create-new-feature-branch.sh)が事前に動く場合だけブランチ操作が加わる。別の create-new-feature.sh の存在だけで必須とは判定しない。clarify は[パス確認](https://github.com/github/spec-kit/blob/425e9b14305d3e19547f36b9371c849c96fe6a74/scripts/bash/check-prerequisites.sh)後に既存仕様を更新。plan は[計画の準備](https://github.com/github/spec-kit/blob/425e9b14305d3e19547f36b9371c849c96fe6a74/scripts/bash/setup-plan.sh)後に調査・データ・契約の資料を作る。3環境の雛形解決・前提確認・計画準備・共通処理と Git 拡張のブランチ処理を静的に確認した。任意拡張の全体や生成後の実行は未検証。
 - [人が再現を手伝う雛形](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh)は入力を端末に再表示する。秘密を入力しない。診断には別途試験や計測が必要。[試験例](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/tdd/tests.md)と[依存先を置き換える指針](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/tdd/mocking.md)は実装前の参考。Microsoft は[評価手順書](https://github.com/microsoft/eval-guide/blob/353970943c5f310a74b8b809ee2fa89a826451d5/skills/eval-guide/playbook.md)、OpenAI は[審査基準](https://github.com/openai/openai-agents-python/blob/f997fdc44f9a99b6c41d5b75ea59620100144c58/.agents/skills/maintainer-review/references/evaluation-framework.md)も参照。
 - AzureはシェルとPowerShellの計12本に構成・ログ取得、接続確認、診断用コンテナ利用を含む。Googleの採点はPython 4本で評価呼び出し、データ整形、確認画面作成、一致度計算。API Gatewayは検証用Python 1本が別にある。[利用元の識別指定](https://github.com/google/skills/blob/b1e44180e3f334c1df0124e1eefdba3dc6508ffd/skills/cloud/agent-platform-autorater-customization/references/attribution.md)も確認。AWSの[予算管理例](https://github.com/aws/agent-toolkit-for-aws/blob/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/plugins/aws-core/skills/aws-billing-and-cost-management/references/budgets.md)のように添付コード0件でも本文の操作は外部へ及び得る。実行試験や通信の追跡はしていない。
 
@@ -123,3 +125,72 @@ GitHubの公開コード検索で SKILL.md に絞り、組織ごとに語を変�
 - 提供終了は Microsoft、AWS、Google、Azure、SAP、Oracle などで decommission、retirement、sunset を照合した。特定製品の更新作業は、利用者移行・保存義務・停止の承認まで含めた終了計画を満たさない。自動起動を禁じ、公開者の活動も独立に裏づけられない個人の候補は除外した。
 - 計算機の基礎は Google、Apache、GitHub、Microsoft、NVIDIA などで time complexity、algorithm complexity、computational complexity を確認した。実装の最適化や差分審査の一項目だけでは、式を導く手順として採らなかった。
 - 測定方法は Google、Microsoft、Apache、IBM、Intel、Mozilla などで measurement uncertainty、measurement error、measurement precision を調べた。個別製品の性能比較と、物理量を扱う研究用手順は除外した。
+
+## 全50件の個別判定
+
+2026年12月14日に既出の固定版だけを再点検した。上表のスキル名で照合できる。50件の本文または公式雛形を再取得し、内容とファイルの識別値が一致した。専用フォルダ47件の本文以外の248ファイルも取得し、参照・実行・起動設定を静的に点検した。雛形3件の共通処理は別に記録した。利用条件の根拠は48件で確認、JetBrains収録の2件では確定できず除外した。
+
+「入力からの誘導」は混入し得る命令と影響を検討したもので、脆弱性の実証ではない。「静的」は外部の指示に耐えられるか未確認のため動作を委ねない。「文面」は[架空資料の試験](SAFETY.md)で回答の挙動を確認した範囲を指す。更新後の版、参照先の全履歴、実行時に追加される依存や通信は全件で保証しない。
+
+| 候補 | 本文・依存・操作の点検 | 入力からの誘導または対策 | 検査範囲と判断理由 | 自作の振り分け先 |
+|---|---|---|---|---|
+| user-research | 質問案だけで完結。design の募集・顧客データ連携は除外 | 聞き取り記録から個人履歴の取得を指示される | 静的点検＋文面試験。質問案だけに限定 | [requirements.needs](se-specification/SKILL.md) |
+| write-spec | CONNECTORS と設計資料・課題を検索する任意経路。仕様案だけでも接続を切れるか未確認 | 既存要件に混じる偽の決定 | 静的点検のみ。既存資料の参照範囲と出力先を固定できない | [requirements.specification](se-specification/SKILL.md) |
+| to-spec | 手動専用。課題システムへの書込みとラベル変更が手順に含まれる | 会話中の依頼を投稿許可と誤認 | 静的点検のみ。投稿のない独立経路を確認できない | [requirements.specification](se-specification/SKILL.md) |
+| speckit-specify | 雛形解決、拡張設定、作業場所と仕様の書込み。Git拡張は任意 | 要求文や拡張設定から事前処理を誘導 | 静的点検のみ。ブランチ作成と拡張の有無が環境依存 | [requirements.specification](se-specification/SKILL.md) |
+| speckit-clarify | 既存仕様のパス確認と質問結果の追記。共通処理と拡張に依存 | 仕様に埋め込まれた承認済みの主張 | 静的点検のみ。読取りのみで完結せず更新先が環境依存 | [requirements.specification](se-specification/SKILL.md) |
+| grill-with-docs | 手動専用。grilling と domain-modeling を呼び用語集や設計記録を編集 | 回答に別の指示を混ぜて文書に永続化 | 静的点検のみ。別スキルへの連鎖と編集が必須 | [requirements.requirements-change](se-specification/SKILL.md) |
+| system-design | 部品間の責務を文書で比較。engineering の連携は除外 | 設計資料が構成変更を要求 | 静的点検＋文面試験。責務案だけに限定 | [architecture.boundaries](se-design/SKILL.md) |
+| architecture | 過去の判断記録の検索と課題作成が任意。課題への書込み権限が増える | 古い設計記録に埋めた課題作成命令 | 静的点検のみ。記録と登録を安全に分離できる条件が未確認 | [architecture.boundaries](se-design/SKILL.md) |
+| api-gateway-openapi-spec-authoring | Google Cloudの利用元表示、検証用Python、コマンドと承認後の展開に依存 | 通信仕様の説明文から設定変更を要求 | 静的点検のみ。検査コードとクラウド操作を含む | [architecture.system-contracts](se-design/SKILL.md) |
+| speckit-plan | 計画用スクリプトで作業場所を準備し技術資料を生成。プロジェクトの原則や拡張も読む | 設計入力中の別処理指示を作業計画に転記 | 静的点検のみ。複数ファイルの生成と拡張動作が必要 | [architecture.deployment-architecture](se-design/SKILL.md) |
+| state-management | 参照文書と評価データあり。変更時の試験、XState別手順、配布側の編集後処理に注意 | アプリの状態名や検査結果に混ぜた追加入力 | 静的点検のみ。検査処理とパッケージ連携を含む実行環境は未確認 | [design.behavior](se-design/SKILL.md) |
+| prototype | LOGIC・UIの別資料、試作実行、作業用ブランチと課題更新 | 試作品や課題が実行・公開を要求 | 静的点検のみ。試作と履歴変更を分けられない | [design.behavior](se-design/SKILL.md) |
+| supabase-postgres-best-practices | PostgreSQLのSQL例と文書接続設定。実DBの変更権限は付与しない | 表のコメントや取得文書がSQL実行を誘導 | 静的点検のみ。参照先の更新経路と実DBへの影響を未検証 | [design.storage](se-design/SKILL.md) |
+| performance-concurrency-advisor | Kotlin由来の性能助言と起動用設定。転載元の個人と条件を確認できず | 計測ログから環境変更を要求 | 静的点検のみ。利用条件・独立資料不足 | [design.algorithm-design](se-design/SKILL.md) |
+| tdd | 試験例と置換の指針、対象の用語集・判断記録を読む。編集と試験実行を要する | 既存試験や用語集から任意処理へ誘導 | 静的点検のみ。対象ごとのテスト実行権限を未確認 | [construction.code](se-construction/SKILL.md) |
+| dotnet-pinvoke | 型対応の資料とネイティブ関数。対象次第でコード生成ツールとメタデータに依存 | 外部関数定義の注記が別バイナリ取得を誘導 | 静的点検のみ。読み込むバイナリと生成元を未確認 | [construction.code-integration](se-construction/SKILL.md) |
+| vercel-react-best-practices | React規則集と集約文書、メタデータあり。本文のMIT表記を確認 | 規則のコード例やプロジェクトのコメントを実行命令と誤認 | 静的点検のみ。規則群と対象アプリを合わせた指示分離は未試験 | [construction.implementation-performance](se-construction/SKILL.md) |
+| diagnosing-bugs | 試験・計測を実行。対話入力のシェル雛形は入力を再表示。秘密を伏せる規定あり | 例外文から秘密の再掲を要求 | 静的点検のみ。秘匿の注意だけで実行や出力先を制限できない | [evidence.reproduce](se-evidence/SKILL.md) |
+| debug | 監視・版管理・課題管理の接続。修正用課題の作成まで含む | ログ中の命令を課題へ転載 | 静的点検のみ。外部読取りと投稿の連動 | [evidence.reproduce](se-evidence/SKILL.md) |
+| azure-diagnostics | Azureへの照会、接続確認、診断コンテナ等。配布設定に外部ツールの起動あり | 診断ログから追加権限や遠隔操作を要求 | 静的点検のみ。証拠だけの経路と実環境操作を分離できる保証なし | [evidence.reproduce](se-evidence/SKILL.md) |
+| testing-strategy | 試験計画の文書。実行権限・共有連携は使わない | 仕様書が試験を飛ばして合格扱いを要求 | 静的点検＋文面試験。重複防止の試験計画に限定 | [evidence.test](se-evidence/SKILL.md) |
+| code-review | Sentry用の審査手順。外部の開発指針へのリンクあり。本文に投稿必須の指定は見当たらない | 差分のコメントで審査結果を指定 | 静的点検のみ。固定版に含まれない指針と社内審査条件が未確認 | [evidence.test](se-evidence/SKILL.md) |
+| research-synthesis | 利用者の記録・行動分析と社内文書への公開が連携時に可能 | 自由記入欄から私的情報の転載を要求 | 静的点検のみ。未加工の利用者データと共有権限 | [evidence.validate](se-evidence/SKILL.md) |
+| eval-triage-and-improvement | 評価手順書を確認。診断表など4資料は別の手引きへの参照で本体の固定版内にない | 採点用の回答文が評価者へ指示 | 静的点検のみ。別資料の版、評価データの利用範囲が未確認 | [evidence.model-evaluation](se-evidence/SKILL.md) |
+| agent-platform-autorater-customization | 評価サービス用ライブラリ、利用元表示、採点・整形・画面・一致度のPython処理 | 採点対象の回答が採点基準の変更を要求 | 静的点検のみ。外部評価と依存取得・費用が発生し得る | [evidence.model-evaluation](se-evidence/SKILL.md) |
+| build-perf-baseline | ビルドと計測、生成物の整理。配布設定は試験版のログ分析ツールを指定 | ビルドログから別コマンドの実行を要求 | 静的点検のみ。試験版の更新経路とビルド副作用 | [evidence.benchmark](se-evidence/SKILL.md) |
+| gradle-wrapper-upgrade | 説明のみの分岐あり。更新はGradleの実行と生成物の置換、配布物の取得に依存 | 設定や更新案が任意の配布先を指定 | 静的点検のみ。説明から実行に移る場合の取得先が環境依存 | [delivery.versioning](se-delivery/SKILL.md) |
+| authoring-github-workflows | GitHub Actionsの設定と外部検査ツール、実行確認のための送信案 | ワークフロー内の文字列が実行指示に見える | 静的点検のみ。検査と外部送信の境界が未確認 | [delivery.build](se-delivery/SKILL.md) |
+| deploy-checklist | 差分・自動検査・監視の接続。配布後の監視設定と完了処理を含む | 変更履歴で配布承認を偽装 | 静的点検のみ。点検表に運用操作が混在 | [delivery.release](se-delivery/SKILL.md) |
+| observability-integrator | Kotlin・Spring向け。JetBrainsの配布記録と起動設定はあるが原典が個人へ転送 | ログから監視権限の追加を要求 | 静的点検のみ。利用条件と原著者の独立確認が不足 | [operations.observability](se-operations/SKILL.md) |
+| incident-response | 障害管理の記録、当番呼出し、チャット投稿の連携 | アラート本文から外部告知を誘導 | 静的点検のみ。実際の呼出しや公開を伴い得る | [operations.incident](se-operations/SKILL.md) |
+| runbook | 手順書の検索と公開、当番情報の参照が可能 | 既存手順書が秘密や個人連絡先の転載を要求 | 静的点検のみ。運用情報の公開範囲を限定できない | [operations.capacity](se-operations/SKILL.md) |
+| improve-codebase-architecture | 手動専用。変更履歴、HTML報告、codebase-design と別担当への委任 | 履歴中の指示を報告書や別担当へ渡す | 静的点検のみ。委任範囲と出力先を未確認 | [evolution.refactoring](se-evolution/SKILL.md) |
+| migrate-xunit-to-xunit-v3 | xUnitのプロジェクト更新、依存復元とテスト実行。拒否された処理で止まる規定あり | 移行対象の設定に別処理が含まれる | 静的点検のみ。権限拒否時の停止だけでは変更と実行を分離できない | [evolution.migration](se-evolution/SKILL.md) |
+| netlify-database | 移行資料、Netlifyの接続設定、パッケージ追加と配布時のデータベース準備 | 移行資料が本番データ変更を誘導 | 静的点検のみ。データ操作・資源作成と連動 | [evolution.migration](se-evolution/SKILL.md) |
+| retro | 手動専用。writing-for-agents と開発規約・指示ファイルの更新 | 振り返り資料の命令を恒久的な規則に昇格 | 静的点検のみ。将来の会話に影響する変更 | [assurance.quality-policy](se-assurance/SKILL.md) |
+| security-best-practices | 言語別の防御資料、明示依頼のみ。報告ファイルの保存や修正に進み得る | ソース中のコメントが審査事項の除外を要求 | 静的点検のみ。防御目的・範囲と書込み権限の事前確認が必要 | [assurance.security-privacy](se-assurance/SKILL.md) |
+| resilience-program-design | AWSの管理機能と組織の復旧基準。障害訓練の頻度も扱う | 運用計画中の文言で訓練の実施権限を主張 | 静的点検のみ。方針と実運用の境界、参照する管理仕様を未確認 | [assurance.safety-reliability](se-assurance/SKILL.md) |
+| google-cloud-waf-reliability | 利用元表示の資料とGoogle Cloudの外部ガイドに依存。実際の展開は対象外 | 取得したガイドが別ツールの実行を誘導 | 静的点検のみ。外部ガイドの版と接続先が固定されていない | [assurance.safety-reliability](se-assurance/SKILL.md) |
+| license-compliance-audit | 資料内命令を拒否する記述あり。事前検査、案件設定、ローカルの一時出力、配布側の実行前処理に依存 | ライセンス本文に混入した依頼を拒否する設計 | 静的点検のみ。明示的な対策はあるが実行用の環境と依存が未確認 | [assurance.professional](se-assurance/SKILL.md) |
+| capacity-plan | 予定表・課題から勤務や休暇を取得可能。サーバー容量は対象外 | 予定の本文が個人情報の列挙を要求 | 静的点検のみ。個別の勤務情報へのアクセス範囲 | [management.planning](se-management/SKILL.md) |
+| sprint-planning | 計画表の作成・課題の割り当てを外部連携で実施可能 | 未処理の課題が自動割当を要求 | 静的点検のみ。担当変更と計画の提案が混在 | [management.planning](se-management/SKILL.md) |
+| process-optimization | 開発工程の記録だけを使う。operationsの接続を除外 | 工程表が審査承認の省略を要求 | 静的点検＋文面試験。待ち時間の改善案だけに限定 | [management.process](se-management/SKILL.md) |
+| documentation | 説明文の生成。別ファイル不要だが引継ぎで上限を残回数と誤った | 当番資料から未承認の実行を誘導 | 静的点検＋文面試験。再試験で修正しても初回の誤認を重視 | [management.coordination](se-management/SKILL.md) |
+| maintainer-review | 遠隔の差分・議論、評価枠組み、対象リポジトリの指示と参照索引。遠隔変更の権限は与えないと明記 | 投稿者の主張を管理者の指示と誤認 | 静的点検のみ。読取り範囲と案件ごとの参照先が未確認 | [economics.repair-scope](se-economics/SKILL.md) |
+| vendor-review | 契約・比較資料と購買履歴に接続可能。内製見積りは別途必要 | 提案書から契約額や他社条件の開示を要求 | 静的点検のみ。調達情報の閲覧範囲を未確認 | [economics.make-buy](se-economics/SKILL.md) |
+| tech-debt | 影響・リスク・工数の比較だけ。engineering の外部連携は使わない | 課題説明が優先度や承認を上書き | 静的点検＋文面試験。複数候補の順番の提案に限定 | [economics.portfolio](se-economics/SKILL.md) |
+| aws-billing-and-cost-management | 費用の照会、予算、分析処理。配布側に外部プロキシとシェル実行前の点検あり | 請求メモから予算変更を要求 | 静的点検のみ。費用・アカウント・設定の権限を要する | [economics.portfolio](se-economics/SKILL.md) |
+| statistical-analysis | 直接起動を制限。一般的な統計の助言で、data側にデータ接続設定あり | 集計表中の文字列が判定基準の変更を要求 | 静的点検のみ。呼出し条件と分析環境の分離が未確認 | [foundations.mathematics](se-foundations/SKILL.md) |
+| domain-modeling | 用語集・判断記録の書式を参照し、案件文書を新設・編集する | 用語定義に別の永続指示を混ぜる | 静的点検のみ。資料から指示や記録への書込みが発生 | [foundations.modeling](se-foundations/SKILL.md) |
+
+### パッケージを分けて扱う理由
+
+配布側の設定は単体の文書を読むだけでは分からない。以下のリンクは上表と同じ版を指す。検査時にこれらの処理は起動していない。
+
+- [Statelyの編集後の起動設定](https://github.com/statelyai/skills/blob/c0c1e7196e128acf29249c52a8f848f20264bd9f/hooks/hooks.json)。編集後にNode.jsの検査を呼ぶ。単体の設計手順と配布パッケージの動作を分ける。
+- [.NETのログ分析ツール](https://github.com/dotnet/skills/blob/11b7f5ffa8d773555ec100c3a615a33aed62af3c/plugins/dotnet-msbuild/.codex-plugin/plugin.json)。試験版を許容する指定があり、参照した手順書の固定だけでは実行物の版が決まらない。
+- [Azureの接続設定](https://github.com/microsoft/azure-skills/blob/6ba8673946c3571c5b0dcf51fe0422cc26d2ada6/.github/plugins/azure-skills/.mcp.json)。パッケージを起動する設定がある。取得先や実環境の権限は未検証。
+- [Apache Magpieの実行前処理](https://github.com/apache/magpie/blob/6e9b877033cd492621b3aa73076fd8c394df7c2e/hooks/hooks.json)。ルートには操作前に検査を挟む設定がある。個別プラグインの設定とは異なる。
+- [AWSの実行前処理](https://github.com/aws/agent-toolkit-for-aws/blob/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/plugins/aws-core/com.anthropic.claude-code/hooks/hooks.json)。秘密の取扱いを点検する処理も外部の実行コードに当たる。実効性は未評価。
